@@ -1,0 +1,475 @@
+{
+  "utterance_score": 90,
+  "total_errors": 15,
+  "summary": {
+    "deletions": 3,
+    "voicing_errors": 0,
+    "fricative_errors": 1,
+    "timing_anomalies": 11,
+    "by_severity": {
+      "major": 4,
+      "moderate": 5,
+      "minor": 6
+    }
+  },
+  "word_scores": [
+    {
+      "word": "i",
+      "word_index": 0,
+      "timestamp": [
+        0.41,
+        0.53
+      ],
+      "duration_s": 0.12,
+      "score": 100,
+      "total_penalty": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "word": "like",
+      "word_index": 1,
+      "timestamp": [
+        0.53,
+        1.01
+      ],
+      "duration_s": 0.48,
+      "score": 79,
+      "total_penalty": 21,
+      "error_count": 2,
+      "errors": [
+        {
+          "word": "like",
+          "word_index": 1,
+          "phoneme": "K",
+          "position": "final",
+          "timestamp": [
+            0.91,
+            1.01
+          ],
+          "type": "deletion",
+          "severity": "major",
+          "duration_ms": 100.0,
+          "rms": 0.013333,
+          "evidence": "no closure silence detected (likely vowel tail bleed)",
+          "penalty": 15,
+          "feedback": "/K/ in 'like' appears missing (no closure silence detected (likely vowel tail bleed))."
+        },
+        {
+          "word": "like",
+          "word_index": 1,
+          "phoneme": "AY1",
+          "position": "medial",
+          "timestamp": [
+            0.63,
+            0.91
+          ],
+          "type": "timing",
+          "subtype": "long",
+          "severity": "minor",
+          "duration_ms": 280.0,
+          "median_ms": 160,
+          "z_score": 3.0,
+          "evidence": "z=3.00 (duration=280.0ms, median=160ms, MAD=40ms)",
+          "penalty": 6,
+          "feedback": "/AY1/ in 'like' was held too long (280ms; typical ~160ms). Move on more quickly."
+        }
+      ]
+    },
+    {
+      "word": "to",
+      "word_index": 2,
+      "timestamp": [
+        1.01,
+        1.13
+      ],
+      "duration_s": 0.12,
+      "score": 97,
+      "total_penalty": 3,
+      "error_count": 1,
+      "errors": [
+        {
+          "word": "to",
+          "word_index": 2,
+          "phoneme": "T",
+          "position": "initial",
+          "timestamp": [
+            1.01,
+            1.05
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "minor",
+          "duration_ms": 40.0,
+          "median_ms": 80,
+          "z_score": -2.67,
+          "evidence": "z=-2.67 (duration=40.0ms, median=80ms, MAD=15ms)",
+          "penalty": 3,
+          "feedback": "/T/ in 'to' was too short (40ms; typical ~80ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "play",
+      "word_index": 3,
+      "timestamp": [
+        1.13,
+        1.5
+      ],
+      "duration_s": 0.37,
+      "score": 100,
+      "total_penalty": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "word": "football",
+      "word_index": 4,
+      "timestamp": [
+        1.5,
+        2.01
+      ],
+      "duration_s": 0.51,
+      "score": 82,
+      "total_penalty": 18,
+      "error_count": 3,
+      "errors": [
+        {
+          "word": "football",
+          "word_index": 4,
+          "phoneme": "F",
+          "position": "initial",
+          "timestamp": [
+            1.5,
+            1.67
+          ],
+          "type": "timing",
+          "subtype": "long",
+          "severity": "moderate",
+          "duration_ms": 170.0,
+          "median_ms": 100,
+          "z_score": 3.5,
+          "evidence": "z=3.50 (duration=170.0ms, median=100ms, MAD=20ms)",
+          "penalty": 6,
+          "feedback": "/F/ in 'football' was held too long (170ms; typical ~100ms). Move on more quickly."
+        },
+        {
+          "word": "football",
+          "word_index": 4,
+          "phoneme": "B",
+          "position": "medial",
+          "timestamp": [
+            1.83,
+            1.86
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "moderate",
+          "duration_ms": 30.0,
+          "median_ms": 90,
+          "z_score": -4.0,
+          "evidence": "z=-4.00 (duration=30.0ms, median=90ms, MAD=15ms)",
+          "penalty": 6,
+          "feedback": "/B/ in 'football' was too short (30ms; typical ~90ms). Hold the sound a little longer."
+        },
+        {
+          "word": "football",
+          "word_index": 4,
+          "phoneme": "AO2",
+          "position": "medial",
+          "timestamp": [
+            1.86,
+            1.89
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "moderate",
+          "duration_ms": 30.0,
+          "median_ms": 130,
+          "z_score": -3.33,
+          "evidence": "z=-3.33 (duration=30.0ms, median=130ms, MAD=30ms)",
+          "penalty": 6,
+          "feedback": "/AO2/ in 'football' was too short (30ms; typical ~130ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "and",
+      "word_index": 5,
+      "timestamp": [
+        2.01,
+        2.19
+      ],
+      "duration_s": 0.18,
+      "score": 82,
+      "total_penalty": 18,
+      "error_count": 2,
+      "errors": [
+        {
+          "word": "and",
+          "word_index": 5,
+          "phoneme": "D",
+          "position": "final",
+          "timestamp": [
+            2.1,
+            2.19
+          ],
+          "type": "deletion",
+          "severity": "major",
+          "duration_ms": 90.0,
+          "rms": 0.023205,
+          "evidence": "no closure silence detected (likely vowel tail bleed)",
+          "penalty": 15,
+          "feedback": "/D/ in 'and' appears missing (no closure silence detected (likely vowel tail bleed))."
+        },
+        {
+          "word": "and",
+          "word_index": 5,
+          "phoneme": "AH0",
+          "position": "initial",
+          "timestamp": [
+            2.01,
+            2.04
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "minor",
+          "duration_ms": 30.0,
+          "median_ms": 90,
+          "z_score": -2.4,
+          "evidence": "z=-2.40 (duration=30.0ms, median=90ms, MAD=25ms)",
+          "penalty": 3,
+          "feedback": "/AH0/ in 'and' was too short (30ms; typical ~90ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "i",
+      "word_index": 6,
+      "timestamp": [
+        2.33,
+        2.88
+      ],
+      "duration_s": 0.55,
+      "score": 88,
+      "total_penalty": 12,
+      "error_count": 1,
+      "errors": [
+        {
+          "word": "i",
+          "word_index": 6,
+          "phoneme": "AY1",
+          "position": "initial",
+          "timestamp": [
+            2.33,
+            2.88
+          ],
+          "type": "timing",
+          "subtype": "long",
+          "severity": "moderate",
+          "duration_ms": 550.0,
+          "median_ms": 160,
+          "z_score": 9.75,
+          "evidence": "z=9.75 (duration=550.0ms, median=160ms, MAD=40ms)",
+          "penalty": 12,
+          "feedback": "/AY1/ in 'i' was held too long (550ms; typical ~160ms). Move on more quickly."
+        }
+      ]
+    },
+    {
+      "word": "like",
+      "word_index": 7,
+      "timestamp": [
+        2.91,
+        3.28
+      ],
+      "duration_s": 0.37,
+      "score": 81,
+      "total_penalty": 19,
+      "error_count": 2,
+      "errors": [
+        {
+          "word": "like",
+          "word_index": 7,
+          "phoneme": "K",
+          "position": "final",
+          "timestamp": [
+            3.17,
+            3.28
+          ],
+          "type": "deletion",
+          "severity": "major",
+          "duration_ms": 110.0,
+          "rms": 0.00904,
+          "evidence": "no closure silence detected (likely vowel tail bleed)",
+          "penalty": 15,
+          "feedback": "/K/ in 'like' appears missing (no closure silence detected (likely vowel tail bleed))."
+        },
+        {
+          "word": "like",
+          "word_index": 7,
+          "phoneme": "L",
+          "position": "initial",
+          "timestamp": [
+            2.91,
+            2.94
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "minor",
+          "duration_ms": 30.0,
+          "median_ms": 90,
+          "z_score": -3.0,
+          "evidence": "z=-3.00 (duration=30.0ms, median=90ms, MAD=20ms)",
+          "penalty": 4,
+          "feedback": "/L/ in 'like' was too short (30ms; typical ~90ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "to",
+      "word_index": 8,
+      "timestamp": [
+        3.28,
+        3.47
+      ],
+      "duration_s": 0.19,
+      "score": 97,
+      "total_penalty": 3,
+      "error_count": 1,
+      "errors": [
+        {
+          "word": "to",
+          "word_index": 8,
+          "phoneme": "T",
+          "position": "initial",
+          "timestamp": [
+            3.28,
+            3.32
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "minor",
+          "duration_ms": 40.0,
+          "median_ms": 80,
+          "z_score": -2.67,
+          "evidence": "z=-2.67 (duration=40.0ms, median=80ms, MAD=15ms)",
+          "penalty": 3,
+          "feedback": "/T/ in 'to' was too short (40ms; typical ~80ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "go",
+      "word_index": 9,
+      "timestamp": [
+        3.47,
+        3.71
+      ],
+      "duration_s": 0.24,
+      "score": 100,
+      "total_penalty": 0,
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "word": "to",
+      "word_index": 10,
+      "timestamp": [
+        3.71,
+        3.97
+      ],
+      "duration_s": 0.26,
+      "score": 94,
+      "total_penalty": 6,
+      "error_count": 1,
+      "errors": [
+        {
+          "word": "to",
+          "word_index": 10,
+          "phoneme": "T",
+          "position": "initial",
+          "timestamp": [
+            3.71,
+            3.85
+          ],
+          "type": "timing",
+          "subtype": "long",
+          "severity": "moderate",
+          "duration_ms": 140.0,
+          "median_ms": 80,
+          "z_score": 4.0,
+          "evidence": "z=4.00 (duration=140.0ms, median=80ms, MAD=15ms)",
+          "penalty": 6,
+          "feedback": "/T/ in 'to' was held too long (140ms; typical ~80ms). Move on more quickly."
+        }
+      ]
+    },
+    {
+      "word": "the",
+      "word_index": 11,
+      "timestamp": [
+        3.97,
+        4.03
+      ],
+      "duration_s": 0.06,
+      "score": 88,
+      "total_penalty": 12,
+      "error_count": 2,
+      "errors": [
+        {
+          "word": "the",
+          "word_index": 11,
+          "phoneme": "DH",
+          "position": "initial",
+          "timestamp": [
+            3.97,
+            4.0
+          ],
+          "type": "substitution",
+          "subtype": "fricative_quality",
+          "severity": "major",
+          "expected": "DH",
+          "observed_like": "D",
+          "duration_ms": 30.0,
+          "confidence": 0.65,
+          "evidence": "duration only 30ms (expected \u226545ms for sustained airflow)",
+          "penalty": 9,
+          "feedback": "/DH/ in 'the': your tongue fully blocked the air (like /D/). For /DH/, put your tongue between your teeth and keep air flowing continuously \u2014 don't let it stop."
+        },
+        {
+          "word": "the",
+          "word_index": 11,
+          "phoneme": "AH0",
+          "position": "final",
+          "timestamp": [
+            4.0,
+            4.03
+          ],
+          "type": "timing",
+          "subtype": "short",
+          "severity": "minor",
+          "duration_ms": 30.0,
+          "median_ms": 90,
+          "z_score": -2.4,
+          "evidence": "z=-2.40 (duration=30.0ms, median=90ms, MAD=25ms)",
+          "penalty": 3,
+          "feedback": "/AH0/ in 'the' was too short (30ms; typical ~90ms). Hold the sound a little longer."
+        }
+      ]
+    },
+    {
+      "word": "school",
+      "word_index": 12,
+      "timestamp": [
+        4.03,
+        4.5
+      ],
+      "duration_s": 0.47,
+      "score": 100,
+      "total_penalty": 0,
+      "error_count": 0,
+      "errors": []
+    }
+  ]
+}

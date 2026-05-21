@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EOXA — Pronunciation Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-logo">
+        <!-- Inline SVG microphone icon -->
+        <svg class="logo-mic" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3" fill="#1CB0F6" />
+          <path d="M5 11a7 7 0 0 0 14 0" stroke="#1CB0F6" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="12" y1="18" x2="12" y2="22" stroke="#1CB0F6" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="8" y1="22" x2="16" y2="22" stroke="#1CB0F6" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="logo-text">EOXA</span>
+      </div>
+      <span class="header-sub">Pronunciation Analysis</span>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+         LOADING / FILE-PICKER SCREEN
+         Shown at start while we try to auto-fetch the JSON.
+         If that fails, the file-picker button appears.
+    ═══════════════════════════════════════ -->
+    <div id="loading-screen" class="screen">
+      <div class="capture-card">
+        <h2 class="capture-title">Analyse pronunciation</h2>
+
+        <!-- Tab bar -->
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" id="tab-record" role="tab" aria-controls="panel-record" aria-selected="true">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" />
+              <path d="M5 11a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Record
+          </button>
+          <button class="tab-btn" id="tab-import" role="tab" aria-controls="panel-import" aria-selected="false">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" />
+              <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Import
+          </button>
+        </div>
+
+        <!-- Record panel -->
+        <div id="panel-record" class="tab-panel" role="tabpanel" aria-labelledby="tab-record">
+          <button id="mic-btn" class="mic-btn" aria-label="Start recording">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" />
+              <path d="M5 11a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <p id="rec-timer" class="rec-timer">00:00</p>
+          <p id="rec-status" class="rec-status">Tap the mic to start recording</p>
+          <button id="stop-btn" class="btn-primary btn-stop hidden" disabled>
+            Stop &amp; Analyse
+          </button>
+        </div>
+
+        <!-- Import panel -->
+        <div id="panel-import" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-import">
+          <label id="drop-zone" class="drop-zone" for="audio-import-input">
+            <span class="drop-icon" aria-hidden="true">🎵</span>
+            <span class="drop-text">Drag &amp; drop audio here</span>
+            <span class="drop-hint">or click to browse</span>
+            <span class="drop-format">MP3 · WAV · M4A · WebM</span>
+            <input type="file" id="audio-import-input" accept="audio/*" class="sr-only" />
+          </label>
+          <p id="import-filename" class="import-filename hidden"></p>
+          <button id="import-btn" class="btn-primary" disabled>Analyse</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         ERROR SCREEN
+         Shown when JSON is invalid / unreadable.
+    ═══════════════════════════════════════ -->
+    <div id="error-screen" class="screen hidden">
+      <div class="loader-card">
+        <div class="error-icon" aria-hidden="true">!</div>
+        <p class="error-msg" id="error-msg">Something went wrong.</p>
+        <button class="btn-primary" id="try-again-btn">Try Again</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         MAIN CONTENT
+         Hidden until report data is loaded.
+    ═══════════════════════════════════════ -->
+    <main id="main-content" class="hidden">
+
+      <!-- ── 1. Overall Score Card ───────────── -->
+      <section class="card overall-card" aria-label="Overall pronunciation score">
+
+        <!--
+          SVG Ring Explained:
+          ─────────────────────────────────────────
+          We draw TWO circles on top of each other.
+          • "track"  — grey background ring (full circle)
+          • "fill"   — coloured arc that represents the score
+
+          How the arc trick works:
+          The fill circle has stroke-dasharray = full circumference ≈ 345.6
+          (circumference = 2 × π × radius = 2 × 3.14159 × 55 ≈ 345.6)
+
+          stroke-dashoffset shifts where the dash starts.
+          If offset = 0   → full circle drawn
+          If offset = 345 → nothing drawn
+
+          We rotate the whole SVG -90° so the arc starts at the top.
+          JS sets: offset = circumference × (1 - score/100)
+        -->
+        <div class="score-ring-wrap" aria-hidden="true">
+          <svg class="score-svg" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="55" />
+            <circle class="ring-fill" cx="60" cy="60" r="55" id="score-arc" />
+          </svg>
+          <!-- Number shown in the centre of the ring -->
+          <div class="ring-label">
+            <span id="score-number">--</span>
+            <span class="ring-denom">/100</span>
+          </div>
+        </div>
+
+        <div class="overall-stats">
+          <h2 class="overall-title">Overall Score</h2>
+          <div class="stat-row">
+            <span class="stat-label">Total errors</span>
+            <span class="stat-value" id="total-errors">--</span>
+          </div>
+          <!--
+            Severity badges are injected by JS from summary.by_severity.
+            Example result: [Major: 2] [Moderate: 5] [Minor: 3]
+          -->
+          <div class="severity-badges" id="severity-badges" aria-label="Errors by severity"></div>
+        </div>
+      </section>
+
+
+      <!-- ── 2. Transcript Section ───────────── -->
+      <section class="card transcript-section" aria-label="Pronunciation transcript">
+        <p class="section-label">Your Transcript</p>
+        <!--
+          Word chips are injected here by renderTranscript() in script.js.
+          Each word becomes a <button> coloured green/yellow/red by its score.
+        -->
+        <div id="transcript" class="transcript" role="list" aria-label="Words — tap for details"></div>
+        <p class="tap-hint">Tap any word to see detailed feedback</p>
+      </section>
+
+
+      <!-- ── 3. Word Detail Panel ────────────── -->
+      <!--
+        This panel slides in when a word chip is clicked.
+        It is hidden by default and toggled via JS.
+        On mobile it appears as a bottom sheet.
+        On desktop it appears as a card below the transcript.
+      -->
+      <aside id="detail-panel" class="detail-panel hidden" role="dialog" aria-modal="true" aria-label="Word detail">
+
+        <div class="panel-header">
+          <div>
+            <h3 id="panel-word" class="panel-word-title"></h3>
+            <span id="panel-timestamp" class="panel-ts"></span>
+          </div>
+          <button id="panel-close" class="close-btn" aria-label="Close panel">&times;</button>
+        </div>
+
+        <!-- Score row: big coloured number -->
+        <div class="panel-score-row">
+          <span class="panel-score-lbl">Word score</span>
+          <span id="panel-score" class="panel-score-val"></span>
+        </div>
+
+        <!--
+          Error cards are injected here by renderPanelErrors() in script.js.
+          If no errors: shows a green "No errors!" message.
+          Otherwise: one card per error with severity, phoneme, and feedback.
+        -->
+        <div id="panel-errors" class="panel-errors"></div>
+      </aside>
+
+    </main><!-- /#main-content -->
+
+    <!--
+      Overlay: the semi-transparent dark backdrop shown on mobile
+      when the detail panel is open. Tapping it closes the panel.
+    -->
+    <div id="panel-overlay" class="overlay hidden" aria-hidden="true"></div>
+
+    <!-- Status overlay: shown while /analyse is running -->
+    <div id="status-screen" class="status-screen hidden" aria-live="polite">
+      <div class="status-card">
+        <div class="spinner"></div>
+        <p class="status-title">Analysing…</p>
+        <p class="status-hint">This may take a minute or two</p>
+      </div>
+    </div>
+
+  </div><!-- /#app -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>
